@@ -8,7 +8,7 @@ The behavior is unchanged. Only names changed.
 
 ### Changed
 - **Renamed from `stop-process` to `auto-guard`.** The repository, the marketplace and the plugin now share one name, so the install commands are `/plugin marketplace add laurent-kling/auto-guard` and `/plugin install auto-guard`, or in one step `claude plugin install auto-guard --marketplace laurent-kling/auto-guard`.
-- The repository was renamed from `claude-manual-mode-guard` to `auto-guard`.
+- The repository was renamed from `claude-manual-mode-guard` to `auto-guard`, then recreated with a clean history and made **public**. GitHub sign-in is no longer needed to install.
 - Internal names now match:
 
   | Before | Now |
@@ -77,5 +77,4 @@ The behavior is unchanged. Only names changed.
 - Environment overrides for the thresholds, disabling the plugin, turning off the switch, the state directory and a trace log.
 - Verified interactively on macOS: the status bar switched to `⏸ manual mode on` through Read and through Bash `cat`.
 
-[0.3.0]: https://github.com/laurent-kling/auto-guard/compare/19c4397...HEAD
-[0.2.1]: https://github.com/laurent-kling/auto-guard/commit/19c4397
+[0.3.0]: https://github.com/laurent-kling/auto-guard/releases/tag/auto-guard--v0.3.0

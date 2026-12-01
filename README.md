@@ -56,8 +56,6 @@ claude plugin install auto-guard --marketplace laurent-kling/auto-guard      # o
 /plugin install auto-guard
 ```
 
-This repository is private, so git on that machine must be signed in to GitHub (`gh auth login`, or Git Credential Manager on Windows).
-
 Then put the bridge in front of your statusline in your settings. The plugin cannot ship a statusline, and without the bridge the hooks do nothing:
 
 ```json
