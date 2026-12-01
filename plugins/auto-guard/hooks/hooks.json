@@ -1,0 +1,43 @@
+{
+  "description": "auto-guard: switch to manual mode when context > 74% or plan usage > 94% (Python, stdlib only)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "-X", "utf8", "${CLAUDE_PLUGIN_ROOT}/scripts/auto_guard.py", "pretooluse"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "-X", "utf8", "${CLAUDE_PLUGIN_ROOT}/scripts/auto_guard.py", "permissionrequest"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "-X", "utf8", "${CLAUDE_PLUGIN_ROOT}/scripts/auto_guard.py", "sessionend"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

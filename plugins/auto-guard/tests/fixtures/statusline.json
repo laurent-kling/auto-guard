@@ -1,0 +1,24 @@
+{
+  "session_id": "test-session-1",
+  "transcript_path": "/tmp/none.jsonl",
+  "cwd": "/tmp",
+  "model": { "id": "claude-opus-5-5", "display_name": "Opus 5.5" },
+  "version": "2.1.332",
+  "context_window": {
+    "total_input_tokens": 100000,
+    "total_output_tokens": 5000,
+    "context_window_size": 200000,
+    "used_percentage": 50,
+    "remaining_percentage": 50,
+    "current_usage": {
+      "input_tokens": 1000,
+      "output_tokens": 500,
+      "cache_creation_input_tokens": 9000,
+      "cache_read_input_tokens": 90000
+    }
+  },
+  "rate_limits": {
+    "five_hour": { "used_percentage": 10, "resets_at": 4102444800 },
+    "seven_day": { "used_percentage": 30, "resets_at": 4102444800 }
+  }
+}

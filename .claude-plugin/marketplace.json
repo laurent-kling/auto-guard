@@ -1,0 +1,14 @@
+{
+  "name": "auto-guard",
+  "description": "Marketplace for the auto-guard Claude Code plugin",
+  "owner": {
+    "name": "Laurent Kling"
+  },
+  "plugins": [
+    {
+      "name": "auto-guard",
+      "source": "./plugins/auto-guard",
+      "description": "Switch to manual mode when context > 74% or plan usage > 94%"
+    }
+  ]
+}

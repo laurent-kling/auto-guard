@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ok" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3FB950"/>
+      <stop offset="1" stop-color="#D29922"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#1E2533"/>
+  <!-- gauge track (270 degrees) -->
+  <path d="M278.7,793.3 A330,330 0 1 1 745.3,793.3" fill="none" stroke="#39424F" stroke-width="70" stroke-linecap="round"/>
+  <!-- used context up to the 74 % threshold (its end cap is covered by the red segment) -->
+  <path d="M278.7,793.3 A330,330 0 1 1 810.6,419.5" fill="none" stroke="url(#ok)" stroke-width="70" stroke-linecap="round"/>
+  <!-- over the threshold: starts square at the tick, rounded at its end -->
+  <path d="M810.6,419.5 A330,330 0 0 1 825.9,662.0" fill="none" stroke="#F85149" stroke-width="70" stroke-linecap="butt"/>
+  <circle cx="825.9" cy="662.0" r="35" fill="#F85149"/>
+  <!-- threshold tick at 74 % -->
+  <line x1="756.3" y1="445.0" x2="869.4" y2="391.8" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <!-- pause symbol: manual mode -->
+  <rect x="427" y="445" width="70" height="230" rx="20" fill="#FFFFFF"/>
+  <rect x="527" y="445" width="70" height="230" rx="20" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,11 @@
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Claude Code settings (machine-specific paths)
+.claude/settings.local.json

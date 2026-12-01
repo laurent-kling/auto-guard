@@ -1,0 +1,35 @@
+{
+  "name": "auto-guard",
+  "version": "0.3.0",
+  "description": "auto-guard: switches the Claude Code session to manual mode when context usage > 74% or 5-hour/7-day plan usage > 94%. Python 3.9+ standard library only; macOS, Linux and Windows (needs the bundled statusline bridge).",
+  "author": {
+    "name": "Laurent Kling"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "permission-mode",
+    "context",
+    "rate-limit",
+    "safety",
+    "python"
+  ],
+  "userConfig": {
+    "context_threshold": {
+      "type": "number",
+      "title": "Context threshold (%)",
+      "description": "Switch to manual mode when context usage is strictly above this percentage.",
+      "default": 74,
+      "min": 1,
+      "max": 100
+    },
+    "usage_threshold": {
+      "type": "number",
+      "title": "Plan usage threshold (%)",
+      "description": "Switch to manual mode when 5-hour or 7-day plan usage is strictly above this percentage.",
+      "default": 94,
+      "min": 1,
+      "max": 100
+    }
+  }
+}

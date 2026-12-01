@@ -1,0 +1,10 @@
+{
+  "session_id": "test-session-1",
+  "transcript_path": "/tmp/none.jsonl",
+  "cwd": "/tmp",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": { "file_path": "/tmp/x.txt", "content": "hello" },
+  "tool_use_id": "toolu_01"
+}
