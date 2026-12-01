@@ -1,17 +1,19 @@
 # Auto Guard for Claude Code
 
-#### Don’t let Claude Code’s Auto Mode surprise you\: add a guard that switches to manual mode\.
+#### Don’t let Claude Code’s auto mode surprise you: add a guard that switches to manual mode.
 
 <img src="plugins/auto-guard/images/auto-guard.svg" alt="auto-guard" width="128" align="left">
 
-A plugin for the Claude Code that automatically **switches the session to manual mode** (\`⏸ manual mode on\`) when the **context window reaches over 74% full,** or if **the usage (5\-hour or 7\-day window) exceeds 94%**\.
+A plugin for Claude Code that automatically **switches the session to manual mode** (`⏸ manual mode on`) when the **context window is more than 74% full** or the **plan usage (5-hour or 7-day window) exceeds 94%**.
 
-Integrates seamlessly with [**Claude HUD**](https://github.com/jarrodwatts/claude-hud)\. The bridge runs in front of the HUD’s status line command and passes its output unchanged\.
+Integrates seamlessly with [**Claude HUD**](https://github.com/jarrodwatts/claude-hud). The bridge runs in front of the HUD’s status line command and passes its output through unchanged.
 
-The plugin, the marketplace, and this repository are all named **\`auto\-guard**\` 
+The plugin, the marketplace and this repository are all named **`auto-guard`**.
 
 - **Version 0.3.0:** Python 3.9+, standard library only, for macOS, Linux and Windows. 0.3.0 renamed the plugin from `stop-process` to `auto-guard`, with its script `auto_guard.py`, env vars `AUTO_GUARD_*` and state folder `auto-guard`. The behavior is unchanged.
 - **License:** MIT.
+
+> **What it does to your session.** Above a threshold, auto-guard **changes the session's permission mode to manual** (`setMode default`, for this session only). Until then it forces approval prompts. To carry the switch, it **auto-approves exactly one plain read-only call**, such as Read, a single `cat` or `Get-Content`. It never loosens permissions or edits your settings files. It has no network access and sends nothing anywhere. It writes only small state files under `<temp dir>/auto-guard/`. It works in Claude Code only. Details: [What this plugin does to your session](plugins/auto-guard/README.md#what-this-plugin-does-to-your-session).
 
 ## Status
 

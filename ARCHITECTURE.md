@@ -6,8 +6,8 @@
 
 | Constraint | Consequence |
 |---|---|
-| **No hook event receives the context % or the rate limit %.** Only the status line command gets them, in its JSON (`context_window.used_percentage`, `rate_limits.five_hour` / `seven_day` with `used_percentage` and `resets_at`). A plugin cannot ship a status line\. | A **status line bridge** is placed in front of the user's status line. It saves the percentages to a state file that the hooks read |
-| **A hook can change the permission mode in only one documented way:** a `PermissionRequest` answer `decision: {behavior: "allow", updatedPermissions: [{type: "setMode", mode: "default", destination: "session"}]}`. `PermissionRequest` fires only when a permission dialog appears\. | **Two hooks.** `PreToolUse` forces a dialog (`permissionDecision: "ask"`) when a threshold is exceeded, and `PermissionRequest` answers it with `allow` + `setMode` |
+| **No hook event receives the context % or the rate limit %.** Only the status line command gets them, in its JSON (`context_window.used_percentage`, `rate_limits.five_hour` / `seven_day` with `used_percentage` and `resets_at`). A plugin cannot ship a status line. | A **status line bridge** is placed in front of the user's status line. It saves the percentages to a state file that the hooks read |
+| **A hook can change the permission mode in only one documented way:** a `PermissionRequest` answer `decision: {behavior: "allow", updatedPermissions: [{type: "setMode", mode: "default", destination: "session"}]}`. `PermissionRequest` fires only when a permission dialog appears. | **Two hooks.** `PreToolUse` forces a dialog (`permissionDecision: "ask"`) when a threshold is exceeded, and `PermissionRequest` answers it with `allow` + `setMode` |
 
 Because `setMode` requires `allow`, one tool call is always auto-approved together with the switch. To keep that harmless, the switch is carried only by a **read-only call** (the *carrier*), matched exactly.
 

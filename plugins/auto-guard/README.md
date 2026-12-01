@@ -1,17 +1,38 @@
 # Auto Guard for Claude Code
 
-#### Don’t let Claude Code’s Auto Mode surprise you\: add a guard that switches to manual mode\.
+#### Don’t let Claude Code’s auto mode surprise you: add a guard that switches to manual mode.
 
 <img src="images/auto-guard.svg" alt="auto-guard" width="128" align="left">
 
-A plugin for the Claude Code that automatically **switches the session to manual mode** (\`⏸ manual mode on\`) when the **context window reaches over 74% full,** or if **the usage (5\-hour or 7\-day window) exceeds 94%**\.
+A plugin for Claude Code that automatically **switches the session to manual mode** (`⏸ manual mode on`) when the **context window is more than 74% full** or the **plan usage (5-hour or 7-day window) exceeds 94%**.
 
-Integrates seamlessly with [**Claude HUD**](https://github.com/jarrodwatts/claude-hud)\. The bridge runs in front of the HUD’s status line command and passes its output unchanged\.
+Integrates seamlessly with [**Claude HUD**](https://github.com/jarrodwatts/claude-hud). The bridge runs in front of the HUD’s status line command and passes its output through unchanged.
 
-The plugin, the marketplace, and this repository are all named **\`auto\-guard**\` 
+The plugin, the marketplace and this repository are all named **`auto-guard`**.
 
 - **Version 0.3.0:** Python 3.9+, standard library only, for macOS, Linux and Windows. 0.3.0 renamed the plugin from `stop-process` to `auto-guard`, with its script `auto_guard.py`, env vars `AUTO_GUARD_*` and state folder `auto-guard`. The behavior is unchanged.
 - **License:** MIT.
+
+## What this plugin does to your session
+
+auto-guard acts only while the context or plan usage is above its threshold. Then it:
+
+- **Changes the permission mode** of the current session to manual mode (`default`), using Claude Code's documented `PermissionRequest` hook output (`setMode`, destination `session`).
+  - It only ever switches *to* manual mode. It never loosens permissions, never adds allow rules, and never writes to your settings files.
+- **Forces approval prompts** (`permissionDecision: "ask"`) for tool calls until the switch has happened.
+- **Auto-approves exactly one plain read-only call** together with the switch, for example Read, a single `cat`, or `Get-Content`. Claude Code accepts `setMode` only together with `allow`.
+  - The approved call must match exactly the call that was checked.
+  - Nothing that writes, pipes or executes code is ever approved (see [How it works](#how-it-works)).
+
+What it does **not** do:
+
+- **Network:** no network access. It sends nothing anywhere and collects no personal data.
+- **Files:** it writes only small JSON state files under `<temp dir>/auto-guard/`: percentages, reset times, and the one pending call. Session files are deleted when the session ends. The account-wide usage file expires through its reset times.
+- **Software:** it installs nothing. It runs the bundled `scripts/auto_guard.py` with your own `python`.
+- **Statusline:** the statusline bridge runs only the statusline command that *you* put after `--`, with the same input Claude Code sends.
+- **Errors:** on any error it does nothing (fails open). It never blocks Claude Code.
+
+It works in **Claude Code** only. Hooks and the statusline don't exist on claude.ai or in Cowork.
 
 ## Status
 

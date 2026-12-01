@@ -1,10 +1,13 @@
 {
   "name": "auto-guard",
+  "displayName": "Auto Guard",
   "version": "0.3.0",
-  "description": "auto-guard: switches the Claude Code session to manual mode when context usage > 74% or 5-hour/7-day plan usage > 94%. Python 3.9+ standard library only; macOS, Linux and Windows (needs the bundled statusline bridge).",
+  "description": "Switches the Claude Code session to manual mode (changes the permission mode) when context usage > 74% or 5-hour/7-day plan usage > 94%, auto-approving one plain read-only call to carry the switch. No network access. Python 3.9+ standard library only; macOS, Linux and Windows (needs the bundled statusline bridge).",
   "author": {
     "name": "Laurent Kling"
   },
+  "homepage": "https://github.com/laurent-kling/auto-guard",
+  "repository": "https://github.com/laurent-kling/auto-guard",
   "license": "MIT",
   "keywords": [
     "hooks",

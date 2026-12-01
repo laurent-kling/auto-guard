@@ -25,6 +25,11 @@ The behavior is unchanged. Only names changed.
 
 ### Added
 - `ARCHITECTURE.md` and `CHANGELOG.md`.
+- README section **"What this plugin does to your session"**:
+  - it discloses the permission-mode change and the one auto-approved read-only call
+  - it states that there is no network access and that only state files under `<temp dir>/auto-guard/` are written
+  - it says the plugin works in Claude Code only
+- `plugin.json`: `displayName` "Auto Guard", `homepage` and `repository` (https://github.com/laurent-kling/auto-guard). The `description` now names the permission-mode change.
 
 ### Removed
 - The design and result documents (`docs/`) are no longer part of the repository. `ARCHITECTURE.md` replaces them.
