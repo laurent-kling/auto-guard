@@ -80,6 +80,7 @@ claude plugin validate plugins/auto-guard
 |---|---|
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | How it works and why: components, the switch sequence, the hook decision, state files, thresholds, the read-only carrier rules, fail-open, cross-platform choices, configuration, limitations, sources |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history, 0.1.0 to 0.3.0, with upgrade notes |
+| [`SECURITY.md`](SECURITY.md) | Supported versions and how to report a vulnerability privately |
 | [`plugins/auto-guard/README.md`](plugins/auto-guard/README.md) | Requirements, setup per OS, configuration, limitations |
 
 ## Layout
@@ -89,5 +90,6 @@ claude plugin validate plugins/auto-guard
 plugins/auto-guard/                 the plugin (manifest, hooks, script, tests, README, LICENSE, icon)
 ARCHITECTURE.md                     how it works and why
 CHANGELOG.md                        version history
+SECURITY.md                         how to report a vulnerability
 LICENSE                             MIT
 ```

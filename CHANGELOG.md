@@ -25,6 +25,7 @@ The behavior is unchanged. Only names changed.
 
 ### Added
 - `ARCHITECTURE.md` and `CHANGELOG.md`.
+- `SECURITY.md`: supported versions, what counts as a security issue, and private reporting through GitHub (best effort).
 - README section **"What this plugin does to your session"**:
   - it discloses the permission-mode change and the one auto-approved read-only call
   - it states that there is no network access and that only state files under `<temp dir>/auto-guard/` are written
